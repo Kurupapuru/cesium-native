@@ -17,6 +17,11 @@ function(configure_cesium_library targetName)
         target_compile_options(${targetName} PRIVATE -Wno-dangling-reference -Wno-stringop-overflow)
     endif()
 
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15)
+        # Disable maybe-uninitialized warning due to false positives in GCC 15+ with std::string in TileContentLoadInfo.cpp
+        target_compile_options(${targetName} PRIVATE -Wno-maybe-uninitialized)
+    endif()
+
     if (CESIUM_GLM_STRICT_ENABLED)
         target_compile_definitions(
             ${targetName}
